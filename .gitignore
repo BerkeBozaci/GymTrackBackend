@@ -3,3 +3,44 @@ dist
 .env
 serviceAccount.json
 .env.example
+
+
+# Node / TypeScript
+node_modules/
+dist/
+.build/
+.nyc_output/
+coverage/
+*.tsbuildinfo
+
+# Logs & diagnostics
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env & secrets (VERY IMPORTANT)
+.env
+.env.*
+serviceAccount.json
+token.txt
+signin.json
+signup.json
+
+# Local OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+
+# Firebase emulator/state
+.firebase/
+firebase-debug.log
+firestore-export/
+# If you persist emulator data locally:
+local_emulator_data/

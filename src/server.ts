@@ -5,7 +5,8 @@ import auth from "./plugins/auth.js";
 import "./plugins/db.js";
 
 import health from "./routes/health.js";
-// later: import users/exercises/workouts/statistics...
+import users from "./routes/users.js";
+import exercises from "./routes/exercises.js";
 
 async function bootstrap() {
     const app = Fastify({ logger: true });
@@ -13,17 +14,16 @@ async function bootstrap() {
     await app.register(cors);
     await app.register(security);
     await app.register(health);
+
     await app.register(auth);
-    // await app.register(users);
-    // await app.register(exercises);
-    // await app.register(workouts);
-    // await app.register(statistics);
+
+    await app.register(users);
+
+    await app.register(exercises);
 
     const port = Number(process.env.PORT || 3000);
-    //await app.listen({ port, host: "0.0.0.0" });
-    await app.listen({ port: Number(process.env.PORT || 3000), host: "127.0.0.1" });
+    await app.listen({ port, host: "0.0.0.0" });
 }
-
 bootstrap().catch((err) => {
     console.error(err);
     process.exit(1);
